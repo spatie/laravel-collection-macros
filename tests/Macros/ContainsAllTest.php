@@ -45,7 +45,7 @@ it('accepts keyed collections and iterables of requested values', function () {
 });
 
 it('compares eloquent models by their primary key', function () {
-    $model = (new class extends Model {})->forceFill(['id' => 1, 'name' => 'original']);
+    $model = (new class () extends Model {})->forceFill(['id' => 1, 'name' => 'original']);
     $updatedModel = (clone $model)->setAttribute('name', 'updated');
     $missingModel = (clone $model)->setAttribute('id', 2);
 
