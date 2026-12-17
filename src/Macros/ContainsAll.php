@@ -18,9 +18,7 @@ class ContainsAll
     public function __invoke()
     {
         return function ($values = []): bool {
-            $values = (new Collection($values))->unique();
-
-            return $this->intersect($values)->count() == $values->count();
+            return (new Collection($values))->diff($this)->isEmpty();
         };
     }
 }
