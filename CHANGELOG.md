@@ -2,6 +2,23 @@
 
 All notable changes to `laravel-collection-macros` will be documented in this file
 
+## 8.1.1 - 2026-12-17
+
+### Fixed
+
+* Fix `containsAll()` returning incorrect results when the source collection contains duplicate values (#261, thanks @codemaster844).
+* Preserve existing mixed-value comparisons and Eloquent primary-key matching.
+
+### Tests and documentation
+
+* Discover the existing `containsAll()` and `containsAny()` tests and add regression coverage.
+* Fix the pre-existing Laravel 13 CI dependency conflict involving the optional `amphp/parallel-functions` development dependency.
+* Exercise the registered `chunkBy()` macro directly in its tests and document Laravel 13’s native, key-preserving method. No `chunkBy()` runtime behavior changed.
+
+All 14 PHP 8.2–8.5 / Laravel 12–13 CI jobs passed before merging.
+
+**Full Changelog**: https://github.com/spatie/laravel-collection-macros/compare/8.1.0...8.1.1
+
 ## 8.1.0 - 2026-02-20
 
 Add Laravel 13 support
