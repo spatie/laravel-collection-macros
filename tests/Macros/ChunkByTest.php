@@ -3,6 +3,8 @@
 
 use Illuminate\Support\Collection;
 
+// Laravel 13 has a native chunkBy method, so invoke the registered macro directly.
+
 it('provides chunk by macro', function () {
     expect(Collection::hasMacro('chunkBy'))->toBeTrue();
 });
@@ -10,9 +12,9 @@ it('provides chunk by macro', function () {
 it('can chunk the collection with a given callback', function () {
     $collection = new Collection(['A', 'A', 'A', 'B', 'B', 'A', 'A', 'C', 'B', 'B', 'A']);
 
-    $chunkedBy = $collection->chunkBy(function ($item) {
+    $chunkedBy = $collection->__call('chunkBy', [function ($item) {
         return $item == 'A';
-    });
+    }]);
 
     $expected = [
         ['A', 'A', 'A'],
@@ -28,9 +30,9 @@ it('can chunk the collection with a given callback', function () {
 it('can chunk the collection with a given callback with associative keys', function () {
     $collection = new Collection(['a' => 'A', 'b' => 'A', 'c' => 'A', 'd' => 'B', 'e' => 'B', 'f' => 'A', 'g' => 'A', 'h' => 'C', 'i' => 'B', 'j' => 'B', 'k' => 'A']);
 
-    $chunkedBy = $collection->chunkBy(function ($item) {
+    $chunkedBy = $collection->__call('chunkBy', [function ($item) {
         return $item == 'A';
-    });
+    }]);
 
     $expected = [
         ['A', 'A', 'A'],
@@ -46,9 +48,9 @@ it('can chunk the collection with a given callback with associative keys', funct
 it('can chunk the collection with a given callback and preserve the original keys', function () {
     $collection = new Collection(['A', 'A', 'A', 'B', 'B', 'A', 'A', 'C', 'B', 'B', 'A']);
 
-    $chunkedBy = $collection->chunkBy(function ($item) {
+    $chunkedBy = $collection->__call('chunkBy', [function ($item) {
         return $item == 'A';
-    }, true);
+    }, true]);
 
     $expected = [
         [0 => 'A', 1 => 'A', 2 => 'A'],
@@ -64,9 +66,9 @@ it('can chunk the collection with a given callback and preserve the original key
 it('can chunk the collection with a given callback with associative keys and preserve the original keys', function () {
     $collection = new Collection(['a' => 'A', 'b' => 'A', 'c' => 'A', 'd' => 'B', 'e' => 'B', 'f' => 'A', 'g' => 'A', 'h' => 'C', 'i' => 'B', 'j' => 'B', 'k' => 'A']);
 
-    $chunkedBy = $collection->chunkBy(function ($item) {
+    $chunkedBy = $collection->__call('chunkBy', [function ($item) {
         return $item == 'A';
-    }, true);
+    }, true]);
 
     $expected = [
         ['a' => 'A', 'b' => 'A', 'c' => 'A'],

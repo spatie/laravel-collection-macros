@@ -37,6 +37,11 @@ jobs:
           extensions: dom, curl, libxml, mbstring, zip, pcntl, pdo, sqlite, pdo_sqlite, bcmath, soap, intl, gd, exif, iconv, imagick
           coverage: none
 
+      - name: Remove incompatible optional dependency on Laravel 13
+        if: matrix.laravel == '13.*'
+        # parallel-functions requires serializable-closure v1, Laravel 13 requires v2.
+        run: composer remove --dev amphp/parallel-functions --no-interaction --no-update
+
       - name: Install dependencies
         run: |
           composer require "laravel/framework:${{ matrix.laravel }}" "orchestra/testbench:${{ matrix.testbench }}" --no-interaction --no-update

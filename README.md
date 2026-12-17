@@ -256,6 +256,8 @@ See [`Try`](#try)
 
 ### `chunkBy`
 
+On Laravel 13, Laravel's native `chunkBy()` takes precedence over this macro and always preserves the original keys. The `$preserveKeys` option below applies to the macro on Laravel 12.
+
 Chunks the values from a collection into groups as long the given callback is true. If the optional parameter `$preserveKeys` as `true` is passed, it will preserve the original keys.
 
 ```php
